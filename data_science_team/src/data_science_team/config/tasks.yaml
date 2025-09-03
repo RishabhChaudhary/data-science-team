@@ -1,0 +1,32 @@
+plan_task:
+  description: >
+    Take the high level requirements described here and prepare a detailed plan for the data scientist;
+    everything should be in 1 jupyter notebook (.ipynb file).
+    Here are the requirements: {requirements}
+    NOTE: DO NOT WRITE CODE you just need to write detailed plan.
+    IMPORTANT: Only output the plan in markdown format, laying out in detail the plan for exploratory analysis, data cleaning and preparation, base model to create.
+  expected_output: >
+    A detailed plan for the data scientist, identifying the process and base model.
+  agent: data_science_manager
+  output_file: output/{jupyter_file_name}_plan.md
+
+data_scientist_task:
+  description: >
+    Create detailed jupyter notebook (.ipynb file) using python to complete the plan given by the data science manager, in order to achieve the requirements. 
+    Here are the requirements: {requirements}
+    Draft a compact, high-quality notebook for the given topic.
+      Steps:
+        1. Draft cells: title, objective, dataset/context, imports, prep data, analysis, plots/tables, findings.
+        2. Convert your draft into a JSON spec with this schema: {{"title": "{plan.title}", "outfile": "{plan.outfile}", "cells": [{{"type": "markdown", "content": "..."}}, {{"type": "code", "content": "..."}}]}}
+        3. Call `create_notebook` with the JSON to generate the .ipynb file.
+        4. Optionally call `run_notebook` on the created path to execute and save outputs.
+      Constraints:
+        - Keep the notebook self-contained, avoid internet calls.
+        - Keep examples light, <60s runtime.
+        - Prefer pandas, numpy, matplotlib, sklearn for examples.
+  expected_output: >
+    A fully fledged jupyter notebook with the plan given by the data science manager and full section of information.
+  agent: data_scientist
+  context:
+    - plan_task
+  output_file: output/data_scientist_out.md
