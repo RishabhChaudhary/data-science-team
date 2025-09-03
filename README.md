@@ -1,4 +1,4 @@
-# Data Science Team - AI-Powered Data Analysis Crew
+# Data Science Team - AI-Powered Data Science Crew
 
 A sophisticated multi-agent AI system built with [CrewAI](https://crewai.com) that automates data science workflows through collaborative AI agents. This project demonstrates how AI agents can work together to plan, execute, and deliver complete data science projects from requirements to finished Jupyter notebooks.
 
